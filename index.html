@@ -6,188 +6,85 @@
 <title>DigiPocket V-Pet</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --screen: #cbd5e1;
-    --screen-dark: #94a3b8;
-    --ink: #0f172a;
-    --accent: #38bdf8;
-    --hp: #22c55e;
-    --warn: #f59e0b;
-    --danger: #ef4444;
+    --bg: #0f172a; --panel: #1e293b; --ink: #0f172a;
+    --accent: #38bdf8; --hp: #22c55e; --warn: #f59e0b; --danger: #ef4444;
   }
-  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 12px;
-    background: var(--bg);
-    color: #f8fafc;
+    margin: 0; padding: 12px; background: var(--bg); color: #f8fafc;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100dvh;
-    touch-action: manipulation;
+    display: flex; justify-content: center; align-items: center; min-height: 100dvh;
   }
   .device {
-    width: 100%; max-width: 390px;
-    background: var(--panel);
-    border: 4px solid #334155;
-    border-radius: 28px;
-    padding: 16px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    display: flex; flex-direction: column; gap: 12px;
+    width: 100%; max-width: 390px; background: var(--panel); border: 4px solid #334155;
+    border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
   }
-  .top-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; font-weight: 700; color: #94a3b8;
-  }
-  .badge {
-    background: #334155; color: #e2e8f0;
-    padding: 3px 8px; border-radius: 99px; font-size: 11px;
-  }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #94a3b8; }
+  .badge { background: #334155; color: #e2e8f0; padding: 3px 8px; border-radius: 99px; font-size: 11px; }
   .screen {
-    background: linear-gradient(180deg, #dbeafe 0%, #cbd5e1 100%);
-    color: var(--ink);
-    border: 4px solid #475569;
-    border-radius: 16px;
-    padding: 14px;
-    min-height: 270px;
+    background: linear-gradient(180deg, #dbeafe 0%, #cbd5e1 100%); color: var(--ink);
+    border: 4px solid #475569; border-radius: 16px; padding: 14px; min-height: 270px;
     display: flex; flex-direction: column; justify-content: space-between;
-    position: relative;
-    overflow: hidden;
   }
-  .screen.night {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    color: #e2e8f0;
-  }
-  .stage-header {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; font-weight: 700;
-  }
-  .pet-area {
-    flex: 1; display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    gap: 6px; padding: 8px 0;
-  }
-  .pet-emoji {
-    font-size: 76px;
-    line-height: 1;
-    animation: bounce 1.8s infinite ease-in-out;
-    cursor: pointer;
-  }
-  .pet-emoji.hit { animation: shake 0.3s; }
-  .status-msg {
-    font-size: 13px; font-weight: 600;
-    background: rgba(15,23,42,0.08);
-    padding: 4px 10px; border-radius: 99px;
-    text-align: center;
-  }
+  .screen.night { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); color: #e2e8f0; }
+  .stage-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+  .pet-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+  .pet-emoji { font-size: 76px; line-height: 1; cursor: pointer; }
+  .status-msg { font-size: 13px; font-weight: 600; background: rgba(15,23,42,0.08); padding: 4px 10px; border-radius: 99px; text-align: center; }
   .screen.night .status-msg { background: rgba(255,255,255,0.12); }
-  .bars {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
-    font-size: 11px; font-weight: 700;
-  }
-  .bar-row { display: flex; flex-direction: column; gap: 2px; }
-  .bar-bg {
-    width: 100%; height: 8px;
-    background: rgba(15,23,42,0.2); border-radius: 99px; overflow: hidden;
-  }
-  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s; }
-  .stats-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    background: #0f172a; padding: 8px; border-radius: 12px;
-    text-align: center; font-size: 11px;
-  }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 11px; font-weight: 700; }
+  .bar-bg { width: 100%; height: 8px; background: rgba(15,23,42,0.2); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.2s; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #0f172a; padding: 8px; border-radius: 12px; text-align: center; font-size: 11px; }
   .stats-grid b { display: block; font-size: 14px; color: var(--accent); margin-top: 2px; }
-  .actions {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  }
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   button {
-    appearance: none; border: none;
-    background: #334155; color: #f8fafc;
-    padding: 12px 6px; border-radius: 12px;
-    font-size: 13px; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #0f172a;
-    transition: transform 0.08s;
+    appearance: none; border: none; background: #334155; color: #f8fafc;
+    padding: 12px 6px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    cursor: pointer; touch-action: manipulation;
   }
-  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+  button:active { opacity: 0.8; transform: scale(0.98); }
   button.primary { background: #0284c7; }
   button.battle { background: #dc2626; }
   button.heal { background: #16a34a; }
-  button.ghost { background: #1e293b; border: 1px solid #334155; font-size: 11px; padding: 6px 10px; box-shadow: none; }
-  .battle-arena {
-    display: flex; justify-content: space-around; align-items: center;
-    padding: 10px 0;
-  }
+  button.ghost { background: #1e293b; border: 1px solid #334155; font-size: 11px; padding: 6px 10px; }
+  .battle-arena { display: flex; justify-content: space-around; align-items: center; padding: 10px 0; }
   .fighter { text-align: center; width: 45%; }
   .fighter .emoji { font-size: 56px; }
-  .battle-log {
-    background: rgba(15,23,42,0.12);
-    padding: 6px 8px; border-radius: 8px;
-    font-size: 12px; font-weight: 600; text-align: center;
-    min-height: 34px; display: flex; align-items: center; justify-content: center;
-  }
+  .battle-log { background: rgba(15,23,42,0.12); padding: 6px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; min-height: 34px; display: flex; align-items: center; justify-content: center; }
   .hidden { display: none !important; }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    75% { transform: translateX(8px); }
-  }
+  .debug { font-size: 10px; color: #38bdf8; text-align: center; min-height: 14px; }
 </style>
 </head>
 <body>
-
 <div class="device">
   <div class="top-bar">
     <span>DIGIPOCKET V-PET</span>
-    <span class="badge" id="stageBadge">Stage 1</span>
+    <span class="badge" id="stageBadge">JS Ready</span>
   </div>
 
-  <!-- CARE SCREEN -->
   <div class="screen" id="careScreen">
     <div class="stage-header">
       <span id="petName">Eggmon</span>
       <span id="petLv">Lv.1 (EXP 0/30)</span>
     </div>
-
     <div class="pet-area">
-      <div class="pet-emoji" id="petEmoji" onclick="petAction('play')">🥚</div>
-      <div class="status-msg" id="statusMsg">แตะที่มอนสเตอร์เพื่อเล่นด้วยได้นะ!</div>
+      <div class="pet-emoji" id="petEmoji">🥚</div>
+      <div class="status-msg" id="statusMsg">กำลังโหลด...</div>
     </div>
-
     <div class="bars">
-      <div class="bar-row">
-        <span>HP <span id="hpText">100/100</span></span>
-        <div class="bar-bg"><div class="bar-fill" id="hpBar" style="background:var(--hp);width:100%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span>ความหิว <span id="hungerText">80%</span></span>
-        <div class="bar-bg"><div class="bar-fill" id="hungerBar" style="background:var(--warn);width:80%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span>พลังงาน <span id="energyText">100%</span></span>
-        <div class="bar-bg"><div class="bar-fill" id="energyBar" style="background:#38bdf8;width:100%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span>ความสุข <span id="happyText">80%</span></span>
-        <div class="bar-bg"><div class="bar-fill" id="happyBar" style="background:#ec4899;width:80%"></div></div>
-      </div>
+      <div class="bar-row"><span>HP <span id="hpText">100/100</span></span><div class="bar-bg"><div class="bar-fill" id="hpBar" style="background:var(--hp);width:100%"></div></div></div>
+      <div class="bar-row"><span>ความหิว <span id="hungerText">80%</span></span><div class="bar-bg"><div class="bar-fill" id="hungerBar" style="background:var(--warn);width:80%"></div></div></div>
+      <div class="bar-row"><span>พลังงาน <span id="energyText">100%</span></span><div class="bar-bg"><div class="bar-fill" id="energyBar" style="background:#38bdf8;width:100%"></div></div></div>
+      <div class="bar-row"><span>ความสุข <span id="happyText">80%</span></span><div class="bar-bg"><div class="bar-fill" id="happyBar" style="background:#ec4899;width:80%"></div></div></div>
     </div>
   </div>
 
-  <!-- BATTLE SCREEN -->
   <div class="screen hidden" id="battleScreen">
-    <div class="stage-header">
-      <span>⚔️ ต่อสู้กับบอท</span>
-      <span id="battleTurn">ตาของคุณ</span>
-    </div>
-
+    <div class="stage-header"><span>⚔️ ต่อสู้กับบอท</span><span id="battleTurn">ตาของคุณ</span></div>
     <div class="battle-arena">
       <div class="fighter">
-        <div class="emoji" id="pEmoji">🦖</div>
+        <div class="emoji" id="pEmoji">🥚</div>
         <div style="font-size:12px;font-weight:700" id="pName">You</div>
         <div class="bar-bg" style="margin-top:4px"><div class="bar-fill" id="pHpBar" style="background:var(--hp);width:100%"></div></div>
         <div style="font-size:10px" id="pHpText">100/100</div>
@@ -200,153 +97,246 @@
         <div style="font-size:10px" id="eHpText">80/80</div>
       </div>
     </div>
-
     <div class="battle-log" id="battleLog">เลือกท่าโจมตีเลย!</div>
   </div>
 
   <div class="stats-grid">
-    <div>ATK<b id="statAtk">5</b></div>
-    <div>DEF<b id="statDef">5</b></div>
-    <div>SPD<b id="statSpd">5</b></div>
+    <div>ATK<b id="statAtk">8</b></div>
+    <div>DEF<b id="statDef">6</b></div>
+    <div>SPD<b id="statSpd">6</b></div>
     <div>WIN<b id="statWin">0</b></div>
   </div>
 
-  <!-- CARE CONTROLS -->
   <div class="actions" id="careControls">
-    <button onclick="petAction('feed')">🍖 อาหาร</button>
-    <button class="primary" onclick="petAction('train')">🏋️ ฝึกซ้อม</button>
-    <button onclick="petAction('sleep')" id="sleepBtn">💤 นอนพัก</button>
-    <button onclick="petAction('play')">🎾 เล่น</button>
-    <button class="heal" onclick="petAction('heal')">💊 รักษา</button>
-    <button class="battle" onclick="startBattle()">⚔️ ต่อสู้</button>
+    <button type="button" id="btnFeed">🍖 อาหาร</button>
+    <button type="button" class="primary" id="btnTrain">🏋️ ฝึกซ้อม</button>
+    <button type="button" id="btnSleep">💤 นอนพัก</button>
+    <button type="button" id="btnPlay">🎾 เล่น</button>
+    <button type="button" class="heal" id="btnHeal">💊 รักษา</button>
+    <button type="button" class="battle" id="btnBattle">⚔️ ต่อสู้</button>
   </div>
 
-  <!-- BATTLE CONTROLS -->
   <div class="actions hidden" id="battleControls">
-    <button class="battle" onclick="battleMove('attack')">👊 โจมตี</button>
-    <button class="primary" onclick="battleMove('defend')">🛡️ ป้องกัน</button>
-    <button class="heal" onclick="battleMove('special')">⚡ ไม้ตาย</button>
+    <button type="button" class="battle" id="btnAtk">👊 โจมตี</button>
+    <button type="button" class="primary" id="btnDef">🛡️ ป้องกัน</button>
+    <button type="button" class="heal" id="btnSp">⚡ ไม้ตาย</button>
   </div>
 
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <span style="font-size:11px;color:#64748b;" id="evoHint">Lv.3 จะวิวัฒนาการ!</span>
-    <button class="ghost" onclick="resetPet()">🔄 รีเซ็ตไข่ใหม่</button>
+    <button type="button" class="ghost" id="btnReset">🔄 รีเซ็ตไข่ใหม่</button>
   </div>
+  <div class="debug" id="debugInfo"></div>
 </div>
 
 <script>
-const SAVE_KEY = 'digipocket_v1';
+(function() {
+  const dbg = document.getElementById('debugInfo');
+  window.addEventListener('error', (e) => {
+    dbg.textContent = 'Error: ' + e.message;
+  });
 
-const defaultPet = {
-  name: 'Eggmon',
-  emoji: '🥚',
-  stage: 1, // 1=ทารก, 2=วัยรุ่น, 3=สมบูรณ์
-  lv: 1,
-  exp: 0,
-  hp: 100, maxHp: 100,
-  hunger: 80,
-  energy: 100,
-  happy: 80,
-  atk: 8, def: 6, spd: 6,
-  wins: 0,
-  sick: false,
-  sleeping: false,
-  careMistakes: 0,
-  lastTick: Date.now()
-};
-
-let pet = JSON.parse(localStorage.getItem(SAVE_KEY)) || { ...defaultPet };
-let inBattle = false;
-let battleState = null;
-
-function save() {
-  pet.lastTick = Date.now();
-  localStorage.setItem(SAVE_KEY, JSON.stringify(pet));
-}
-
-function setMsg(txt) {
-  document.getElementById('statusMsg').textContent = txt;
-}
-
-function checkEvolution() {
-  if (pet.stage === 1 && pet.lv >= 3) {
-    pet.stage = 2;
-    if (pet.careMistakes >= 3) {
-      pet.name = 'Shadowmon'; pet.emoji = '🦇';
-      setMsg('วิวัฒนาการเป็นสายดาร์ก: Shadowmon! 🦇');
-    } else if (pet.atk >= pet.def && pet.atk >= pet.spd) {
-      pet.name = 'Agumon'; pet.emoji = '🦖';
-      setMsg('วิวัฒนาการเป็นสายไฟ: Agumon! 🦖');
-    } else if (pet.def >= pet.spd) {
-      pet.name = 'Shellmon'; pet.emoji = '🐢';
-      setMsg('วิวัฒนาการเป็นสายเกราะ: Shellmon! 🐢');
-    } else {
-      pet.name = 'Zapmon'; pet.emoji = '🦊';
-      setMsg('วิวัฒนาการเป็นสายความเร็ว: Zapmon! 🦊');
-    }
-    pet.maxHp += 40; pet.hp = pet.maxHp;
-    pet.atk += 5; pet.def += 4; pet.spd += 4;
-  } else if (pet.stage === 2 && pet.lv >= 6) {
-    pet.stage = 3;
-    if (pet.careMistakes >= 4) {
-      pet.name = 'ChaosDragon'; pet.emoji = '💀';
-    } else if (pet.atk >= pet.def && pet.atk >= pet.spd) {
-      pet.name = 'BlazeDragon'; pet.emoji = '🐉';
-    } else if (pet.def >= pet.spd) {
-      pet.name = 'IronTitan'; pet.emoji = '🤖';
-    } else {
-      pet.name = 'ThunderPhoenix'; pet.emoji = '🦅';
-    }
-    pet.maxHp += 80; pet.hp = pet.maxHp;
-    pet.atk += 10; pet.def += 8; pet.spd += 8;
-    setMsg(`สุดยอด! วิวัฒนาการร่างสมบูรณ์: ${pet.name}!`);
-  }
-}
-
-function gainExp(amount) {
-  pet.exp += amount;
-  const need = pet.lv * 30;
-  if (pet.exp >= need) {
-    pet.exp -= need;
-    pet.lv += 1;
-    pet.maxHp += 15;
-    pet.hp = pet.maxHp;
-    pet.atk += 2; pet.def += 2; pet.spd += 1;
-    setMsg(`เลเวลอัปเป็น Lv.${pet.lv}! 🎉`); checkEvolution(); } }  function petAction(type) { if (inBattle) return; if (type === 'sleep') { pet.sleeping = !pet.sleeping; setMsg(pet.sleeping ? 'กำลังหลับพักฟื้นพลังงาน...' : 'ตื่นแล้ว! พร้อมลุยต่อ'); render(); save(); return; } if (pet.sleeping) { setMsg('กำลังหลับอยู่ กดปลุกก่อนนะ 💤'); return; } if (type === 'feed') { pet.hunger = Math.min(100, pet.hunger + 30); pet.hp = Math.min(pet.maxHp, pet.hp + 15); setMsg('ง่ำๆ อร่อยจัง! (+ความหิว +HP)'); } else if (type === 'play') { if (pet.energy < 10) { setMsg('เหนื่อยเกินไปแล้ว ให้พักก่อนนะ'); return; } pet.happy = Math.min(100, pet.happy + 25); pet.energy = Math.max(0, pet.energy - 8); gainExp(5); setMsg('มีความสุขสุดๆ! (+ความสุข +5 EXP)'); } else if (type === 'train') { if (pet.energy < 20 \vert{}\vert{} pet.hunger < 15) { setMsg('ต้องกินหรือพักก่อนฝึกนะ!'); return; } pet.energy = Math.max(0, pet.energy - 20); pet.hunger = Math.max(0, pet.hunger - 12); const pick = ['atk', 'def', 'spd'][Math.floor(Math.random() * 3)]; pet[pick] += 2; setMsg(`ฝึกหนักสำเร็จ! ${pick.toUpperCase()} +2 (+15 EXP)l`);
-    gainExp(15);
-  } else if (type === 'heal') {
-    if (pet.sick) {
-      pet.sick = false;
-      pet.hp = Math.min(pet.maxHp, pet.hp + 40);
-      setMsg('หายป่วยแล้ว! แข็งแรงเหมือนเดิม 💊');
-    } else {
-      pet.hp = Math.min(pet.maxHp, pet.hp + 20);
-      setMsg('ดูแลสุขภาพดีมาก (+20 HP)');
-    }
-  }
-  render(); save();
-}
-
-function startBattle() {
-  if (pet.sleeping) { setMsg('ปลุกมอนสเตอร์ก่อนสู้นะ!'); return; }
-  if (pet.hp < 20) { setMsg('HP น้อยเกินไป รักษาหรือให้อาหารก่อน!'); return; }
-
-  const enemies = [
-    { name: 'SlimeBot', emoji: '🟢', hp: 50 + pet.lv * 18, atk: 5 + pet.lv * 2, def: 3 + pet.lv },
-    { name: 'GoblinBot', emoji: '👹', hp: 65 + pet.lv * 20, atk: 7 + pet.lv * 2, def: 4 + pet.lv },
-    { name: 'MechaBug', emoji: '👾', hp: 75 + pet.lv * 22, atk: 8 + pet.lv * 2, def: 5 + pet.lv }
-  ];
-  const e = enemies[Math.floor(Math.random() * enemies.length)];
-
-  battleState = {
-    enemy: { ...e, maxHp: e.hp },
-    defending: false,
-    specialReady: true,
-    busy: false
+  const SAVE_KEY = 'digipocket_v2';
+  const defaultPet = {
+    name: 'Eggmon', emoji: '🥚', stage: 1, lv: 1, exp: 0,
+    hp: 100, maxHp: 100, hunger: 80, energy: 100, happy: 80,
+    atk: 8, def: 6, spd: 6, wins: 0, sick: false, sleeping: false, careMistakes: 0
   };
-  inBattle = true;
-  document.getElementById('careScreen').classList.add('hidden');
-  document.getElementById('careControls').classList.add('hidden');
-  document.getElementById('battleScreen').classList.remove('hidden');
-  document.getElementById('battleControls').classList.remove('hidden');
-  document.getElementById('battleLog').textContent = `เจอ ${e.name}! เลือกคำสั่งเลย`; renderBattle(); }  function battleMove(move) { if (!inBattle \vert{}\vert{} battleState.busy) return; battleState.busy = true; battleState.defending = false;  const e = battleState.enemy; let log = '';  if (move === 'attack') { const dmg = Math.max(5, Math.round(pet.atk * 1.4 - e.def * 0.5 + Math.random() * 6)); e.hp = Math.max(0, e.hp - dmg); log = `คุณโจมตีใส่ ${e.name} ทำดาเมจ ${dmg}!`; } else if (move === 'defend') { battleState.defending = true; log = `คุณตั้งท่าป้องกัน! ลดดาเมจเทิร์นนี้ 60\%`; } else if (move === 'special') { if (!battleState.specialReady) { document.getElementById('battleLog').textContent = 'ท่าไม้ตายใช้ไปแล้วในการสู้นี้!'; battleState.busy = false; return; } battleState.specialReady = false; const dmg = Math.max(12, Math.round(pet.atk * 2.4 - e.def * 0.3)); e.hp = Math.max(0, e.hp - dmg); log = `⚡ ท่าไม้ตาย! ฟาด ${
+
+  let pet = Object.assign({}, defaultPet);
+  try {
+    const saved = localStorage.getItem(SAVE_KEY);
+    if (saved) pet = Object.assign({}, defaultPet, JSON.parse(saved));
+  } catch (_) {
+    dbg.textContent = 'โหมดจำกัด storage (เล่นต่อได้ปกติ)';
+  }
+
+  let inBattle = false, battleState = null, confirmReset = false;
+
+  function save() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(pet)); } catch (_) {}
+  }
+  function setMsg(t) { document.getElementById('statusMsg').textContent = t; }
+
+  function checkEvolution() {
+    if (pet.stage === 1 && pet.lv >= 3) {
+      pet.stage = 2;
+      if (pet.careMistakes >= 3) { pet.name = 'Shadowmon'; pet.emoji = '🦇'; }
+      else if (pet.atk >= pet.def && pet.atk >= pet.spd) { pet.name = 'Agumon'; pet.emoji = '🦖'; }
+      else if (pet.def >= pet.spd) { pet.name = 'Shellmon'; pet.emoji = '🐢'; }
+      else { pet.name = 'Zapmon'; pet.emoji = '🦊'; }
+      pet.maxHp += 40; pet.hp = pet.maxHp; pet.atk += 5; pet.def += 4; pet.spd += 4;
+      setMsg('วิวัฒนาการเป็น ' + pet.name + '!');
+    } else if (pet.stage === 2 && pet.lv >= 6) {
+      pet.stage = 3;
+      if (pet.careMistakes >= 4) { pet.name = 'ChaosDragon'; pet.emoji = '💀'; }
+      else if (pet.atk >= pet.def && pet.atk >= pet.spd) { pet.name = 'BlazeDragon'; pet.emoji = '🐉'; }
+      else if (pet.def >= pet.spd) { pet.name = 'IronTitan'; pet.emoji = '🤖'; }
+      else { pet.name = 'ThunderPhoenix'; pet.emoji = '🦅'; }
+      pet.maxHp += 80; pet.hp = pet.maxHp; pet.atk += 10; pet.def += 8; pet.spd += 8;
+      setMsg('ร่างสมบูรณ์: ' + pet.name + '!');
+    }
+  }
+
+  function gainExp(n) {
+    pet.exp += n;
+    const need = pet.lv * 30;
+    if (pet.exp >= need) {
+      pet.exp -= need; pet.lv += 1;
+      pet.maxHp += 15; pet.hp = pet.maxHp; pet.atk += 2; pet.def += 2; pet.spd += 1;
+      setMsg('เลเวลอัปเป็น Lv.' + pet.lv + '!');
+      checkEvolution();
+    }
+  }
+
+  function action(type) {
+    if (inBattle) return;
+    confirmReset = false;
+    document.getElementById('btnReset').textContent = '🔄 รีเซ็ตไข่ใหม่';
+    if (type === 'sleep') {
+      pet.sleeping = !pet.sleeping;
+      setMsg(pet.sleeping ? 'กำลังหลับ...' : 'ตื่นแล้ว!');
+      render(); save(); return;
+    }
+    if (pet.sleeping) { setMsg('กำลังหลับอยู่ กดปลุกก่อนนะ'); return; }
+    if (type === 'feed') {
+      pet.hunger = Math.min(100, pet.hunger + 30);
+      pet.hp = Math.min(pet.maxHp, pet.hp + 15);
+      setMsg('อร่อยจัง! (+ความหิว +HP)');
+    } else if (type === 'play') {
+      if (pet.energy < 10) { setMsg('เหนื่อยเกินไป พักก่อนนะ'); return; }
+      pet.happy = Math.min(100, pet.happy + 25);
+      pet.energy = Math.max(0, pet.energy - 8);
+      gainExp(5); setMsg('มีความสุขสุดๆ! (+5 EXP)');
+    } else if (type === 'train') {
+      if (pet.energy < 20 || pet.hunger < 15) { setMsg('ต้องกินหรือพักก่อนฝึกนะ'); return; }
+      pet.energy = Math.max(0, pet.energy - 20);
+      pet.hunger = Math.max(0, pet.hunger - 12);
+      const k = ['atk', 'def', 'spd'][Math.floor(Math.random() * 3)];
+      pet[k] += 2; gainExp(15);
+      setMsg('ฝึกสำเร็จ! ' + k.toUpperCase() + ' +2 (+15 EXP)');
+    } else if (type === 'heal') {
+      pet.sick = false;
+      pet.hp = Math.min(pet.maxHp, pet.hp + 35);
+      setMsg('ฟื้นฟูเรียบร้อย!');
+    }
+    render(); save();
+  }
+
+  function startBattle() {
+    if (pet.sleeping) { setMsg('ปลุกมอนสเตอร์ก่อนสู้นะ'); return; }
+    if (pet.hp < 20) { setMsg('HP น้อยเกินไป รักษาก่อน'); return; }
+    const enemies = [
+      { name: 'SlimeBot', emoji: '🟢', hp: 50 + pet.lv * 18, atk: 5 + pet.lv * 2, def: 3 + pet.lv },
+      { name: 'GoblinBot', emoji: '👹', hp: 65 + pet.lv * 20, atk: 7 + pet.lv * 2, def: 4 + pet.lv }
+    ];
+    const e = enemies[Math.floor(Math.random() * enemies.length)];
+    battleState = { enemy: Object.assign({ maxHp: e.hp }, e), defending: false, specialReady: true, busy: false };
+    inBattle = true;
+    document.getElementById('careScreen').classList.add('hidden');
+    document.getElementById('careControls').classList.add('hidden');
+    document.getElementById('battleScreen').classList.remove('hidden');
+    document.getElementById('battleControls').classList.remove('hidden');
+    document.getElementById('battleLog').textContent = 'เจอ ' + e.name + '!';
+    renderBattle();
+  }
+
+  function move(type) {
+    if (!inBattle || battleState.busy) return;
+    battleState.busy = true; battleState.defending = false;
+    const e = battleState.enemy;
+    let log = '';
+    if (type === 'attack') {
+      const d = Math.max(5, Math.round(pet.atk * 1.4 - e.def * 0.5 + Math.random() * 6));
+      e.hp = Math.max(0, e.hp - d); log = 'คุณโจมตี ' + e.name + ' (-' + d + ')';
+    } else if (type === 'defend') {
+      battleState.defending = true; log = 'ตั้งรับ! ลดดาเมจเทิร์นนี้ 60%';
+    } else if (type === 'special') {
+      if (!battleState.specialReady) { document.getElementById('battleLog').textContent = 'ใช้ไม้ตายไปแล้ว!'; battleState.busy = false; return; }
+      battleState.specialReady = false;
+      const d = Math.max(12, Math.round(pet.atk * 2.4 - e.def * 0.3));
+      e.hp = Math.max(0, e.hp - d); log = '⚡ ไม้ตาย! (-' + d + ')';
+    }
+    document.getElementById('battleLog').textContent = log;
+    renderBattle();
+    if (e.hp <= 0) { setTimeout(() => endBattle(true), 700); return; }
+    setTimeout(() => {
+      let ed = Math.max(4, Math.round(e.atk * 1.2 - pet.def * 0.4 + Math.random() * 4));
+      if (battleState.defending) ed = Math.round(ed * 0.4);
+      pet.hp = Math.max(0, pet.hp - ed);
+      document.getElementById('battleLog').textContent = e.name + ' สวนกลับ (-' + ed + ')';
+      renderBattle();
+      if (pet.hp <= 0) setTimeout(() => endBattle(false), 700);
+      else battleState.busy = false;
+    }, 650);
+  }
+
+  function endBattle(win) {
+    inBattle = false;
+    document.getElementById('battleScreen').classList.add('hidden');
+    document.getElementById('battleControls').classList.add('hidden');
+    document.getElementById('careScreen').classList.remove('hidden');
+    document.getElementById('careControls').classList.remove('hidden');
+    if (win) { pet.wins += 1; pet.happy = Math.min(100, pet.happy + 15); gainExp(35); setMsg('ชนะแล้ว! +35 EXP'); }
+    else { pet.hp = Math.max(1, Math.round(pet.maxHp * 0.3)); pet.careMistakes += 1; setMsg('แพ้แล้ว! รักษาตัวก่อนนะ'); }
+    render(); save();
+  }
+
+  function renderBattle() {
+    const e = battleState.enemy;
+    document.getElementById('pEmoji').textContent = pet.emoji;
+    document.getElementById('pName').textContent = pet.name;
+    document.getElementById('pHpText').textContent = pet.hp + '/' + pet.maxHp;
+    document.getElementById('pHpBar').style.width = Math.max(0, (pet.hp / pet.maxHp) * 100) + '%';
+    document.getElementById('eEmoji').textContent = e.emoji;
+    document.getElementById('eName').textContent = e.name;
+    document.getElementById('eHpText').textContent = e.hp + '/' + e.maxHp;
+    document.getElementById('eHpBar').style.width = Math.max(0, (e.hp / e.maxHp) * 100) + '%';
+  }
+
+  function render() {
+    document.getElementById('careScreen').classList.toggle('night', pet.sleeping);
+    document.getElementById('stageBadge').textContent = pet.stage === 1 ? 'ร่างทารก' : pet.stage === 2 ? 'ร่างวัยรุ่น' : 'ร่างสมบูรณ์';
+    document.getElementById('petName').textContent = pet.sick ? pet.name + ' (ป่วย)' : pet.name;
+    document.getElementById('petLv').textContent = 'Lv.' + pet.lv + ' (EXP ' + pet.exp + '/' + (pet.lv * 30) + ')';
+    document.getElementById('petEmoji').textContent = pet.sleeping ? '😴' : pet.sick ? '🤒' : pet.emoji;
+    document.getElementById('hpText').textContent = pet.hp + '/' + pet.maxHp;
+    document.getElementById('hpBar').style.width = (pet.hp / pet.maxHp) * 100 + '%';
+    document.getElementById('hungerText').textContent = pet.hunger + '%';
+    document.getElementById('hungerBar').style.width = pet.hunger + '%';
+    document.getElementById('energyText').textContent = pet.energy + '%';
+    document.getElementById('energyBar').style.width = pet.energy + '%';
+    document.getElementById('happyText').textContent = pet.happy + '%';
+    document.getElementById('happyBar').style.width = pet.happy + '%';
+    document.getElementById('statAtk').textContent = pet.atk;
+    document.getElementById('statDef').textContent = pet.def;
+    document.getElementById('statSpd').textContent = pet.spd;
+    document.getElementById('statWin').textContent = pet.wins;
+    document.getElementById('btnSleep').textContent = pet.sleeping ? '☀️ ปลุก' : '💤 นอนพัก';
+    document.getElementById('evoHint').textContent = pet.stage === 1 ? 'Lv.3 วิวัฒนาการ!' : pet.stage === 2 ? 'Lv.6 ร่างสมบูรณ์!' : 'ขั้นสุดยอด!';
+  }
+
+  document.getElementById('petEmoji').addEventListener('click', () => action('play'));
+  document.getElementById('btnFeed').addEventListener('click', () => action('feed'));
+  document.getElementById('btnTrain').addEventListener('click', () => action('train'));
+  document.getElementById('btnSleep').addEventListener('click', () => action('sleep'));
+  document.getElementById('btnPlay').addEventListener('click', () => action('play'));
+  document.getElementById('btnHeal').addEventListener('click', () => action('heal'));
+  document.getElementById('btnBattle').addEventListener('click', startBattle);
+  document.getElementById('btnAtk').addEventListener('click', () => move('attack'));
+  document.getElementById('btnDef').addEventListener('click', () => move('defend'));
+  document.getElementById('btnSp').addEventListener('click', () => move('special'));
+  document.getElementById('btnReset').addEventListener('click', () => {
+    const btn = document.getElementById('btnReset');
+    if (!confirmReset) { confirmReset = true; btn.textContent = '⚠️ กดอีกครั้งเพื่อรีเซ็ต'; return; }
+    confirmReset = false; btn.textContent = '🔄 รีเซ็ตไข่ใหม่';
+    pet = Object.assign({}, defaultPet);
+    setMsg('ได้ไข่ใบใหม่แล้ว!'); render(); save();
+  });
+
+  setMsg('พร้อมเล่นแล้ว! แตะปุ่มหรือไข่ได้เลย');
+  render();
+})();
+</script>
+</body>
+</html>
